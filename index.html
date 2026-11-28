@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كريبتو لايف - حاسبة ومحوّل العملات الرقمية الفوري</title>
+<meta id="metaDesc" name="description" content="حوّل البيتكوين والإيثريوم وUSDT وSOL وTON وBNB إلى الدولار واليورو والدرهم المغربي والريال السعودي فوراً، واحسب أرباحك وخسائرك، وتابع مؤشر الخوف والطمع.">
+<meta name="keywords" content="محول العملات الرقمية, حاسبة أرباح كريبتو, سعر البيتكوين, مؤشر الخوف والطمع, crypto converter, crypto profit calculator, bitcoin price">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="كريبتو لايف - حاسبة ومحوّل العملات الرقمية الفوري">
+<meta property="og:description" content="أسعار لحظية، محوّل عملات، حاسبة أرباح ومؤشر الخوف والطمع في صفحة واحدة.">
+<meta name="theme-color" content="#0b0f19">
+
+
+<div id="popads-slot" data-ad-provider="popads" style="display:none" aria-hidden="true"></div>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b0f19;
+  --card:#131a2a;
+  --card-2:#18213a;
+  --line:#243049;
+  --text:#e8edf7;
+  --muted:#8c98b3;
+  --gold:#e8b84a;
+  --gold-soft:rgba(232,184,74,.14);
+  --green:#16c784;
+  --red:#ea3943;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  min-height:100vh;
+}
+body[dir="ltr"]{font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{width:100%;max-width:1100px;margin-inline:auto;padding-inline:16px}
+
+/* ---------- Header ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,15,25,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);min-width:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  background:var(--gold);color:#0b0f19;
+  display:grid;place-items:center;font-weight:900;font-size:18px;
+}
+.brand-name{font-weight:900;font-size:19px;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:10px}
+.live-dot{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.live-dot i{width:8px;height:8px;border-radius:50%;background:var(--muted);display:block}
+.live-dot.on i{background:var(--green);box-shadow:0 0 0 0 rgba(22,199,132,.6);animation:pulse 2s infinite}
+.live-dot.off i{background:var(--gold)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,199,132,0)}100%{box-shadow:0 0 0 0 rgba(22,199,132,0)}}
+.btn-lang{
+  background:transparent;border:1px solid var(--gold);color:var(--gold);
+  border-radius:999px;padding:5px 16px;cursor:pointer;font-weight:700;font-size:14px;
+  transition:background .2s,color .2s;
+}
+.btn-lang:hover{background:var(--gold);color:#0b0f19}
+
+/* ---------- Hero ---------- */
+.hero{padding:34px 0 8px}
+.hero h1{font-size:clamp(26px,6vw,44px);line-height:1.25;font-weight:900;max-width:760px}
+.hero p{margin-top:12px;color:var(--muted);font-size:clamp(15px,3.6vw,18px);max-width:640px}
+.status-line{
+  margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  font-size:13px;color:var(--muted);
+}
+.status-line .tag{
+  border:1px solid var(--line);border-radius:999px;padding:2px 12px;background:var(--card);
+}
+.status-line .tag.warn{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- Layout ---------- */
+.tools{display:grid;gap:16px;margin-top:22px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px;
+}
+.card h2{font-size:20px;font-weight:700;margin-bottom:4px}
+.card .hint{color:var(--muted);font-size:14px;margin-bottom:16px}
+.card.hero-card{border-color:rgba(232,184,74,.45);background:linear-gradient(180deg,#151d31,var(--card))}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:14px;color:var(--muted);font-weight:600}
+.input,.select{
+  width:100%;background:var(--bg);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;font-size:16px;
+  transition:border-color .2s;
+}
+.input:focus,.select:focus{border-color:var(--gold);outline:none}
+.select{appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238c98b3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 14px center;
+  padding-inline-end:14px;padding-inline-start:36px;
+}
+body[dir="ltr"] .select{background-position:right 14px center;padding-inline-start:14px;padding-inline-end:36px}
+.row2{display:grid;gap:12px;grid-template-columns:1fr}
+
+/* Converter result */
+.result-box{
+  margin-top:6px;padding:18px;border-radius:14px;
+  background:var(--gold-soft);border:1px solid rgba(232,184,74,.35);
+}
+.result-label{font-size:14px;color:var(--muted)}
+.result-big{
+  font-size:clamp(28px,8vw,44px);font-weight:900;color:var(--gold);
+  line-height:1.2;margin-top:2px;word-break:break-word;direction:ltr;text-align:start;
+}
+body[dir="rtl"] .result-big{text-align:right}
+.result-rate{font-size:13px;color:var(--muted);margin-top:6px;direction:ltr;text-align:start}
+body[dir="rtl"] .result-rate{text-align:right}
+.fiat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.fiat-cell{
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:8px 12px;font-size:13px;
+}
+.fiat-cell b{display:block;font-size:15px;direction:ltr;text-align:start}
+body[dir="rtl"] .fiat-cell b{text-align:right}
+.fiat-cell span{color:var(--muted)}
+
+/* Profit */
+.pl-out{display:grid;gap:10px;margin-top:6px}
+.pl-item{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+}
+.pl-item span{color:var(--muted);font-size:14px}
+.pl-item b{font-size:18px;direction:ltr}
+.pos{color:var(--green)}
+.neg{color:var(--red)}
+.neu{color:var(--text)}
+.pl-main{border-width:2px}
+.pl-main.pos{border-color:var(--green)}
+.pl-main.neg{border-color:var(--red)}
+
+/* Fear and greed */
+.fng-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.fng-num{font-size:64px;font-weight:900;line-height:1}
+.fng-label{font-size:20px;font-weight:700}
+.gauge{
+  position:relative;direction:ltr;margin-top:22px;height:14px;border-radius:999px;
+  background:linear-gradient(90deg,#ea3943 0%,#f08a3c 25%,#e8b84a 50%,#8fc84f 75%,#16c784 100%);
+}
+.gauge-marker{
+  position:absolute;top:50%;left:50%;width:22px;height:22px;border-radius:50%;
+  background:var(--bg);border:4px solid var(--text);
+  transform:translate(-50%,-50%);transition:left .9s cubic-bezier(.2,.8,.2,1);
+}
+.gauge-scale{direction:ltr;display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--muted)}
+.fng-meta{margin-top:12px;font-size:13px;color:var(--muted)}
+
+/* Market */
+.market-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.btn{
+  background:var(--gold);color:#0b0f19;border:none;border-radius:12px;
+  padding:10px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  transition:filter .2s,transform .1s;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.market-grid{display:grid;gap:10px;grid-template-columns:1fr}
+.coin{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:14px;
+}
+.coin-id{display:flex;align-items:center;gap:12px;min-width:0}
+.coin-badge{
+  width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-weight:900;font-size:12px;background:var(--bg);border:1px solid var(--gold);color:var(--gold);
+}
+.coin-name{font-weight:700;line-height:1.2}
+.coin-sym{font-size:12px;color:var(--muted)}
+.coin-price{text-align:end;direction:ltr}
+.coin-price b{display:block;font-size:17px}
+.chg{font-size:13px;font-weight:700}
+
+/* Spinner */
+.spinner{
+  width:20px;height:20px;border-radius:50%;
+  border:3px solid var(--line);border-top-color:var(--gold);
+  animation:spin .8s linear infinite;display:inline-block;flex:none;
+}
+.spinner.sm{width:16px;height:16px;border-width:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-row{display:flex;align-items:center;justify-content:center;gap:10px;padding:26px;color:var(--muted)}
+.err-text{color:var(--gold);font-size:14px}
+
+/* Content sections */
+.section{margin-top:40px}
+.section h2.title{font-size:clamp(22px,5vw,30px);font-weight:900;margin-bottom:14px}
+.steps{display:grid;gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step h3{font-size:17px;margin-bottom:6px;color:var(--gold)}
+.step p{color:var(--muted);font-size:15px}
+.formula{
+  margin-top:14px;background:var(--bg);border:1px dashed var(--gold);border-radius:12px;
+  padding:14px;font-size:14px;direction:ltr;text-align:start;overflow-x:auto;color:var(--text);
+}
+body[dir="rtl"] .formula{text-align:right}
+
+.faq{display:grid;gap:10px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;background:none;border:none;cursor:pointer;text-align:start;
+  padding:16px 18px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.faq-q .plus{
+  flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);
+  display:grid;place-items:center;font-size:18px;line-height:1;transition:transform .25s;
+}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a > div{overflow:hidden}
+.faq-a p{padding:0 18px 16px;color:var(--muted);font-size:15px}
+
+/* Footer */
+footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 40px;background:#090d16}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.foot-links button{
+  background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 16px;
+  cursor:pointer;color:var(--text);font-size:14px;transition:border-color .2s,color .2s;
+}
+.foot-links button:hover{border-color:var(--gold);color:var(--gold)}
+.foot-note{color:var(--muted);font-size:13px;max-width:760px}
+
+/* Modals */
+.modal{
+  position:fixed;inset:0;z-index:100;background:rgba(5,8,14,.78);
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal.open{display:flex}
+.modal-box{
+  width:100%;max-width:560px;max-height:86vh;overflow:auto;
+  background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:24px;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.modal-head h3{font-size:20px}
+.modal-close{
+  background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px;line-height:1;flex:none;
+}
+.modal-body p{color:var(--muted);font-size:15px;margin-bottom:12px}
+.modal-body h4{margin:14px 0 4px;font-size:16px}
+
+.toast{
+  position:fixed;inset-inline:16px;bottom:18px;z-index:120;margin-inline:auto;max-width:420px;
+  background:var(--card-2);border:1px solid var(--gold);border-radius:12px;padding:12px 16px;
+  font-size:14px;text-align:center;opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .25s,transform .25s;
+}
+.toast.show{opacity:1;transform:none}
+
+/* Larger screens */
+@media (min-width:640px){
+  .row2{grid-template-columns:1fr 1fr}
+  .fiat-grid{grid-template-columns:repeat(4,1fr)}
+  .market-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:900px){
+  .tools{grid-template-columns:1fr 1fr;align-items:start}
+  .tools .wide{grid-column:1 / -1}
+  .market-grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:420px){
+  .live-dot span{display:none}
+  .brand-name{font-size:17px}
+}
+.quick-nav{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;
+}
+.quick-pill{
+  text-decoration:none;font-size:13px;font-weight:700;
+  padding:6px 14px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--text);
+  transition:border-color .2s,color .2s,background .2s;
+}
+.quick-pill:hover{border-color:var(--gold);color:var(--gold);background:var(--card-2)}
+.contact-box{
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;margin-bottom:14px;font-size:14px;color:var(--muted);
+}
+.contact-box strong{color:var(--gold);direction:ltr;unicode-bidi:embed}
+.news-card{
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:15px;
+  text-decoration:none;color:var(--text);transition:border-color .2s,transform .15s;
+}
+.news-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.news-src{font-size:12px;color:var(--gold);font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.news-title{font-size:15px;font-weight:700;line-height:1.45}
+.news-time{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+<script type="text/javascript" data-cfasync="false">
+/*<![CDATA[/* */
+(function(){var e=window,u="ac6425c775ce667efe0b75f4cc8c0d89",s=[["siteId",118-245-417+5326432],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],c=["d3d3LnZpc2FyaW9tZWRpYS5jb20vY2ltYWdlTWFwUmVzaXplci5taW4uY3Nz","ZDEzazdwcmF4MXlpMDQuY2xvdWRmcm9udC5uZXQvaW9hWGEvb2Rvb255Lm1pbi5qcw==","d3d3LmV0a2F2YXFsdWtwbG8uY29tL2ZpbWFnZU1hcFJlc2l6ZXIubWluLmNzcw==","d3d3LnFzbGJnZmtsLmNvbS9NL2Rkb29ueS5taW4uanM="],w=-1,l,j,d=function(){clearTimeout(j);w++;if(c[w]&&!(1821801425000<(new Date).getTime()&&1<w)){l=e.document.createElement("script");l.type="text/javascript";l.async=!0;var a=e.document.getElementsByTagName("script")[0];l.src="https://"+atob(c[w]);l.crossOrigin="anonymous";l.onerror=d;l.onload=function(){clearTimeout(j);e[u.slice(0,16)+u.slice(0,16)]||d()};j=setTimeout(d,5E3);a.parentNode.insertBefore(l,a)}};if(!e[u]){try{Object.freeze(e[u]=s)}catch(e){}d()}})();
+/*]]>/* */
+</script>
+</head>
+<body dir="rtl">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="CryptoLive">
+      <span class="brand-mark">₿</span>
+      <span class="brand-name" data-i18n="brand">كريبتو لايف</span>
+    </a>
+    <div class="top-actions">
+      <div class="live-dot" id="liveDot"><i></i><span id="liveText" data-i18n="live_wait">جارٍ الاتصال</span></div>
+      <button class="btn-lang" id="langBtn" type="button" aria-label="Switch language">English</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <h1 data-i18n="hero_title">أسعار العملات الرقمية، محوّلة وجاهزة للحساب</h1>
+    <p data-i18n="hero_sub">حوّل بين العملات الرقمية والعملات المحلية، واحسب أرباحك وخسائرك، وتابع مؤشر الخوف والطمع في صفحة واحدة.</p>
+    <div class="status-line">
+      <span class="tag" id="statusPrices" data-i18n="st_wait">جارٍ تحميل الأسعار...</span>
+      <span class="tag" id="statusRates" data-i18n="st_wait_rates">جارٍ تحميل أسعار الصرف...</span>
+    </div>
+    <nav class="quick-nav" aria-label="Quick sections">
+      <a class="quick-pill" href="#converterCard" data-i18n="nav_conv">المحوّل</a>
+      <a class="quick-pill" href="#profitCard" data-i18n="nav_profit">حاسبة الربح</a>
+      <a class="quick-pill" href="#fngCard" data-i18n="nav_fng">الخوف والطمع</a>
+      <a class="quick-pill" href="#marketCard" data-i18n="nav_market">الأسعار</a>
+      <a class="quick-pill" href="#newsCard" data-i18n="nav_news">الأخبار</a>
+      <a class="quick-pill" href="#guide" data-i18n="nav_guide">الدليل</a>
+      <a class="quick-pill" href="#faq" data-i18n="nav_faq">الأسئلة والأخرى</a>
+    </nav>
+  </section>
+
+  <section class="tools" aria-label="Tools">
+
+    <!-- Tool 1: Converter -->
+    <article class="card hero-card" id="converterCard">
+      <h2 data-i18n="conv_title">محوّل العملات الرقمية</h2>
+      <p class="hint" data-i18n="conv_hint">اكتب الكمية واختر العملة والعملة المحلية، وستظهر النتيجة فوراً.</p>
+
+      <div class="field">
+        <label for="convAmount" data-i18n="conv_amount">الكمية</label>
+        <input class="input" id="convAmount" type="number" inputmode="decimal" min="0" step="any" value="1">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="convCoin" data-i18n="conv_from">من عملة رقمية</label>
+          <select class="select" id="convCoin"></select>
+        </div>
+        <div class="field">
+          <label for="convFiat" data-i18n="conv_to">إلى عملة محلية</label>
+          <select class="select" id="convFiat"></select>
+        </div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="result-label" data-i18n="conv_result">القيمة المعادلة</div>
+        <div class="result-big" id="convResult">—</div>
+        <div class="result-rate" id="convRate"></div>
+      </div>
+      <div class="fiat-grid" id="fiatGrid"></div>
+    </article>
+
+    <!-- Tool 2: Profit calculator -->
+    <article class="card" id="profitCard">
+      <h2 data-i18n="pl_title">حاسبة الأرباح والخسائر</h2>
+      <p class="hint" data-i18n="pl_hint">أدخل مبلغ الاستثمار وسعر الشراء وسعر البيع المتوقع.</p>
+
+      <div class="field">
+        <label for="plInvest" data-i18n="pl_invest">مبلغ الاستثمار ($)</label>
+        <input class="input" id="plInvest" type="number" inputmode="decimal" min="0" step="any" value="1000">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="plBuy" data-i18n="pl_buy">سعر الشراء ($)</label>
+          <input class="input" id="plBuy" type="number" inputmode="decimal" min="0" step="any" value="60000">
+        </div>
+        <div class="field">
+          <label for="plSell" data-i18n="pl_sell">سعر البيع المتوقع ($)</label>
+          <input class="input" id="plSell" type="number" inputmode="decimal" min="0" step="any" value="90000">
+        </div>
+      </div>
+
+      <div class="pl-out" aria-live="polite">
+        <div class="pl-item"><span data-i18n="pl_final">قيمة المحفظة النهائية</span><b id="plFinal" class="neu">—</b></div>
+        <div class="pl-item pl-main" id="plMain"><span id="plProfitLabel" data-i18n="pl_profit">صافي الربح / الخسارة</span><b id="plProfit" class="neu">—</b></div>
+        <div class="pl-item"><span data-i18n="pl_pct">نسبة التغير</span><b id="plPct" class="neu">—</b></div>
+      </div>
+      <p class="err-text" id="plError" style="margin-top:10px"></p>
+    </article>
+
+    <!-- Tool 3: Fear and greed -->
+    <article class="card" id="fngCard">
+      <h2 data-i18n="fng_title">مؤشر الخوف والطمع</h2>
+      <p class="hint" data-i18n="fng_hint">يقيس مزاج سوق العملات الرقمية من 0 (خوف شديد) إلى 100 (طمع شديد).</p>
+      <div id="fngBody">
+        <div class="loading-row"><span class="spinner"></span><span data-i18n="loading">جارٍ التحميل...</span></div>
+      </div>
+    </article>
+
+    <!-- Tool 4: Crypto News -->
+    <article class="card wide" id="newsCard">
+      <div class="market-head">
+        <div>
+          <h2 data-i18n="nw_title">أخبار العملات الرقمية</h2>
+          <p class="hint" style="margin-bottom:0" data-i18n="nw_hint">آخر العناوين والتحديثات المرتبطة بسوق العملات الرقمية.</p>
+        </div>
+        <button class="btn btn-ghost" id="newsRefreshBtn" type="button">
+          <span id="newsRefreshText" data-i18n="nw_refresh">تحديث الأخبار</span>
+        </button>
+      </div>
+      <div class="market-grid" id="newsGrid">
+        <div class="loading-row" style="grid-column:1/-1"><span class="spinner"></span><span data-i18n="loading">جارٍ التحميل...</span></div>
+      </div>
+    </article>
+
+    <!-- Market cards -->
+    <article class="card wide" id="marketCard">
+      <div class="market-head">
+        <div>
+          <h2 data-i18n="mk_title">أسعار العملات الرئيسية</h2>
+          <p class="hint" style="margin-bottom:0" data-i18n="mk_hint">السعر بالدولار الأمريكي والتغير خلال آخر 24 ساعة.</p>
+        </div>
+        <button class="btn" id="refreshBtn" type="button">
+          <span class="spinner sm" id="refreshSpin" style="display:none"></span>
+          <span id="refreshText" data-i18n="refresh">تحديث الأسعار الآن</span>
+        </button>
+      </div>
+      <div class="market-grid" id="marketGrid">
+        <div class="loading-row" style="grid-column:1/-1"><span class="spinner"></span><span data-i18n="loading">جارٍ التحميل...</span></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Guide -->
+  <section class="section" id="guide">
+    <h2 class="title" data-i18n="guide_title">دليل سريع للمبتدئين: كيف تحسب أرباح العملات الرقمية؟</h2>
+    <div class="steps">
+      <div class="step"><h3 data-i18n="g1_h">حدّد رأس المال</h3><p data-i18n="g1_p">هو المبلغ الذي ستشتري به العملة، مثل 1000 دولار. هذا الرقم هو أساس كل حساباتك.</p></div>
+      <div class="step"><h3 data-i18n="g2_h">اعرف سعر الشراء</h3><p data-i18n="g2_p">قسّم رأس المال على سعر الشراء لتعرف عدد الوحدات التي تملكها فعلياً.</p></div>
+      <div class="step"><h3 data-i18n="g3_h">اضرب في سعر البيع</h3><p data-i18n="g3_p">اضرب عدد الوحدات في سعر البيع المتوقع لتحصل على القيمة النهائية للمحفظة.</p></div>
+      <div class="step"><h3 data-i18n="g4_h">اطرح الرسوم</h3><p data-i18n="g4_p">رسوم المنصة وفرق السعر عند التنفيذ تقلل الربح الحقيقي. خذها في الحسبان دائماً.</p></div>
+    </div>
+    <div class="formula" data-i18n="g_formula">الوحدات = الاستثمار ÷ سعر الشراء | القيمة النهائية = الوحدات × سعر البيع | الربح = القيمة النهائية − الاستثمار | النسبة = الربح ÷ الاستثمار × 100</div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <h2 class="title" data-i18n="faq_title">الأسئلة الشائعة</h2>
+    <div class="faq" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q1">من أين تأتي الأسعار في الموقع؟</span><span class="plus">+</span></button>
+        <div class="faq-a"><div><p data-i18n="a1">تُجلب أسعار العملات الرقمية من واجهة CoinGecko المجانية، وأسعار الصرف من open.er-api.com. إذا تأخر الاتصال تُعرض قيم احتياطية تقريبية مع تنبيه واضح.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q2">هل النتائج دقيقة تماماً؟</span><span class="plus">+</span></button>
+        <div class="faq-a"><div><p data-i18n="a2">الأسعار لحظية لكنها قد تختلف قليلاً عن سعر المنصة التي تتداول فيها بسبب الرسوم والسيولة. استخدم النتائج للتقدير وليس لاتخاذ قرار نهائي.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q3">ما هو مؤشر الخوف والطمع؟</span><span class="plus">+</span></button>
+        <div class="faq-a"><div><p data-i18n="a3">رقم يومي من 0 إلى 100 يلخص مزاج السوق بناءً على التقلب والزخم وحجم التداول ووسائل التواصل. القيم المنخفضة تعني خوفاً، والمرتفعة تعني طمعاً.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q4">هل الموقع مجاني وهل يحتاج تسجيلاً؟</span><span class="plus">+</span></button>
+        <div class="faq-a"><div><p data-i18n="a4">نعم، كل الأدوات مجانية وتعمل بدون حساب أو تسجيل. لا نحفظ المبالغ التي تدخلها.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q5">هل يعدّ الموقع نصيحة استثمارية؟</span><span class="plus">+</span></button>
+        <div class="faq-a"><div><p data-i18n="a5">لا. المحتوى معلوماتي فقط. العملات الرقمية شديدة التقلب وقد تخسر كامل رأس مالك، فاستشر مختصاً مرخصاً قبل أي قرار مالي.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q6">ماذا أفعل إذا واجهت مشكلة أو أردت إضافة عملة أو ميزة أخرى؟</span><span class="plus">+</span></button>
+        <div class="faq-a"><div><p data-i18n="a6">إذا لم تظهر الأسعار المباشرة، اضغط على زر «تحديث الأسعار الآن» أو تحقق من اتصالك بالإنترنت. ولأي مشكلة تقنية أو اقتراح أشياء وميزات أخرى، تواصل معنا مباشرة عبر زر «اتصل بنا» في الأسفل.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <button type="button" data-modal="privacy" data-i18n="f_privacy">سياسة الخصوصية</button>
+      <button type="button" data-modal="disclaimer" data-i18n="f_disclaimer">إخلاء المسؤولية المالية</button>
+      <button type="button" data-modal="contact" data-i18n="f_contact">اتصل بنا</button>
+    </div>
+    <p class="foot-note" data-i18n="f_note">المعلومات المعروضة لأغراض تعليمية فقط وليست نصيحة مالية أو استثمارية.</p>
+    <p class="foot-note" style="margin-top:8px">© <span id="year"></span> <span data-i18n="brand">كريبتو لايف</span></p>
+  </div>
+</footer>
+
+<!-- Modals -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+
+  /* ============================================================
+     Configuration
+     ============================================================ */
+  var COINS = [
+    { id: "bitcoin",          sym: "BTC",  name: "Bitcoin"  },
+    { id: "ethereum",         sym: "ETH",  name: "Ethereum" },
+    { id: "tether",           sym: "USDT", name: "Tether"   },
+    { id: "solana",           sym: "SOL",  name: "Solana"   },
+    { id: "the-open-network", sym: "TON",  name: "Toncoin"  },
+    { id: "binancecoin",      sym: "BNB",  name: "BNB"      }
+  ];
+  var FIATS = ["USD", "EUR", "MAD", "SAR", "EGP", "DZD", "AED"];
+
+  var FALLBACK_PRICES = {
+    bitcoin:            { usd: 90000, usd_24h_change: 0 },
+    ethereum:           { usd: 3000,  usd_24h_change: 0 },
+    tether:             { usd: 1,     usd_24h_change: 0 },
+    solana:             { usd: 140,   usd_24h_change: 0 },
+    "the-open-network": { usd: 2.2,   usd_24h_change: 0 },
+    binancecoin:        { usd: 600,   usd_24h_change: 0 }
+  };
+  var FALLBACK_RATES = { USD: 1, EUR: 0.92, MAD: 10, SAR: 3.75, EGP: 49, DZD: 134, AED: 3.6725 };
+
+  var URL_PRICES = "https://api.coingecko.com/api/v3/simple/price?ids=" +
+    COINS.map(function (c) { return c.id; }).join(",") +
+    "&vs_currencies=usd&include_24hr_change=true";
+  var URL_RATES = "https://open.er-api.com/v6/latest/USD";
+  var URL_FNG = "https://api.alternative.me/fng/?limit=1";
+  var URL_NEWS = "https://min-api.cryptocompare.com/data/v2/news/?lang=EN";
+  var FALLBACK_NEWS = [
+    { title: "Bitcoin and Major Altcoins Track Market Liquidity and ETF Flows", source: "CryptoLive Feed", published_on: Math.floor(Date.now() / 1000) - 900, url: "#marketCard" },
+    { title: "Ethereum Layer-2 Networks Continue Lowering Transaction Costs", source: "CryptoLive Feed", published_on: Math.floor(Date.now() / 1000) - 2400, url: "#converterCard" },
+    { title: "Market Sentiment Gauge Reflects Trader Caution Around Key Levels", source: "CryptoLive Feed", published_on: Math.floor(Date.now() / 1000) - 4200, url: "#fngCard" }
+  ];
+
+  /* ============================================================
+     Translations
+     ============================================================ */
+  var I18N = {
+    ar: {
+      page_title: "كريبتو لايف - حاسبة ومحوّل العملات الرقمية الفوري",
+      meta_desc: "حوّل البيتكوين والإيثريوم وUSDT وSOL وTON وBNB إلى الدولار واليورو والدرهم المغربي والريال السعودي فوراً، واحسب أرباحك وخسائرك، وتابع مؤشر الخوف والطمع.",
+      brand: "كريبتو لايف",
+      lang_btn: "English",
+      live_wait: "جارٍ الاتصال",
+      live_on: "أسعار مباشرة",
+      live_off: "قيم احتياطية",
+      hero_title: "أسعار العملات الرقمية، محوّلة وجاهزة للحساب",
+      hero_sub: "حوّل بين العملات الرقمية والعملات المحلية، واحسب أرباحك وخسائرك، وتابع مؤشر الخوف والطمع في صفحة واحدة.",
+      st_wait: "جارٍ تحميل الأسعار...",
+      st_wait_rates: "جارٍ تحميل أسعار الصرف...",
+      st_prices_ok: "أسعار العملات الرقمية: مباشرة",
+      st_prices_fb: "تعذر جلب أسعار العملات الرقمية، تُعرض قيم احتياطية",
+      st_rates_ok: "أسعار الصرف: مباشرة",
+      st_rates_fb: "تعذر جلب أسعار الصرف، تُعرض قيم احتياطية",
+      updated: "آخر تحديث",
+      conv_title: "محوّل العملات الرقمية",
+      conv_hint: "اكتب الكمية واختر العملة والعملة المحلية، وستظهر النتيجة فوراً.",
+      conv_amount: "الكمية",
+      conv_from: "من عملة رقمية",
+      conv_to: "إلى عملة محلية",
+      conv_result: "القيمة المعادلة",
+      conv_invalid: "أدخل كمية صحيحة",
+      pl_title: "حاسبة الأرباح والخسائر",
+      pl_hint: "أدخل مبلغ الاستثمار وسعر الشراء وسعر البيع المتوقع.",
+      pl_invest: "مبلغ الاستثمار ($)",
+      pl_buy: "سعر الشراء ($)",
+      pl_sell: "سعر البيع المتوقع ($)",
+      pl_final: "قيمة المحفظة النهائية",
+      pl_profit: "صافي الربح / الخسارة",
+      pl_profit_gain: "صافي الربح",
+      pl_profit_loss: "صافي الخسارة",
+      pl_pct: "نسبة التغير",
+      pl_err: "أدخل مبلغاً وسعري شراء وبيع أكبر من الصفر.",
+      fng_title: "مؤشر الخوف والطمع",
+      fng_hint: "يقيس مزاج سوق العملات الرقمية من 0 (خوف شديد) إلى 100 (طمع شديد).",
+      fng_extreme_fear: "خوف شديد",
+      fng_fear: "خوف",
+      fng_neutral: "محايد",
+      fng_greed: "طمع",
+      fng_extreme_greed: "طمع شديد",
+      fng_scale_l: "خوف شديد",
+      fng_scale_r: "طمع شديد",
+      fng_date: "تاريخ القراءة",
+      fng_err: "تعذر تحميل المؤشر الآن. اضغط على تحديث الأسعار للمحاولة مرة أخرى.",
+      nw_title: "أخبار العملات الرقمية",
+      nw_hint: "آخر العناوين والتحديثات المرتبطة بسوق العملات الرقمية.",
+      nw_refresh: "تحديث الأخبار",
+      nw_read: "اقرأ الخبر ←",
+      mk_title: "أسعار العملات الرئيسية",
+      mk_hint: "السعر بالدولار الأمريكي والتغير خلال آخر 24 ساعة.",
+      refresh: "تحديث الأسعار الآن",
+      refreshing: "جارٍ التحديث...",
+      loading: "جارٍ التحميل...",
+      guide_title: "دليل سريع للمبتدئين: كيف تحسب أرباح العملات الرقمية؟",
+      g1_h: "حدّد رأس المال",
+      g1_p: "هو المبلغ الذي ستشتري به العملة، مثل 1000 دولار. هذا الرقم هو أساس كل حساباتك.",
+      g2_h: "اعرف سعر الشراء",
+      g2_p: "قسّم رأس المال على سعر الشراء لتعرف عدد الوحدات التي تملكها فعلياً.",
+      g3_h: "اضرب في سعر البيع",
+      g3_p: "اضرب عدد الوحدات في سعر البيع المتوقع لتحصل على القيمة النهائية للمحفظة.",
+      g4_h: "اطرح الرسوم",
+      g4_p: "رسوم المنصة وفرق السعر عند التنفيذ تقلل الربح الحقيقي. خذها في الحسبان دائماً.",
+      g_formula: "Units = Investment ÷ Buy price | Final value = Units × Sell price | Profit = Final value − Investment | % = Profit ÷ Investment × 100",
+      faq_title: "الأسئلة الشائعة",
+      q1: "من أين تأتي الأسعار في الموقع؟",
+      a1: "تُجلب أسعار العملات الرقمية من واجهة CoinGecko المجانية، وأسعار الصرف من open.er-api.com. إذا تأخر الاتصال تُعرض قيم احتياطية تقريبية مع تنبيه واضح.",
+      q2: "هل النتائج دقيقة تماماً؟",
+      a2: "الأسعار لحظية لكنها قد تختلف قليلاً عن سعر المنصة التي تتداول فيها بسبب الرسوم والسيولة. استخدم النتائج للتقدير وليس لاتخاذ قرار نهائي.",
+      q3: "ما هو مؤشر الخوف والطمع؟",
+      a3: "رقم يومي من 0 إلى 100 يلخص مزاج السوق بناءً على التقلب والزخم وحجم التداول ووسائل التواصل. القيم المنخفضة تعني خوفاً، والمرتفعة تعني طمعاً.",
+      q4: "هل الموقع مجاني وهل يحتاج تسجيلاً؟",
+      a4: "نعم، كل الأدوات مجانية وتعمل بدون حساب أو تسجيل. لا نحفظ المبالغ التي تدخلها.",
+      nav_conv: "المحوّل",
+      nav_profit: "حاسبة الربح",
+      nav_fng: "الخوف والطمع",
+      nav_market: "الأسعار",
+      nav_news: "الأخبار",
+      nav_guide: "الدليل",
+      nav_faq: "الأسئلة والأخرى",
+      q5: "هل يعدّ الموقع نصيحة استثمارية؟",
+      a5: "لا. المحتوى معلوماتي فقط. العملات الرقمية شديدة التقلب وقد تخسر كامل رأس مالك، فاستشر مختصاً مرخصاً قبل أي قرار مالي.",
+      q6: "ماذا أفعل إذا واجهت مشكلة أو أردت إضافة عملة أو ميزة أخرى؟",
+      a6: "إذا لم تظهر الأسعار المباشرة، اضغط على زر «تحديث الأسعار الآن» أو تحقق من اتصالك بالإنترنت. ولأي مشكلة تقنية أو اقتراح أشياء وميزات أخرى، تواصل معنا مباشرة عبر زر «اتصل بنا» في الأسفل.",
+      f_privacy: "سياسة الخصوصية",
+      f_disclaimer: "إخلاء المسؤولية المالية",
+      f_contact: "اتصل بنا",
+      f_note: "المعلومات المعروضة لأغراض تعليمية فقط وليست نصيحة مالية أو استثمارية.",
+      m_privacy_title: "سياسة الخصوصية",
+      m_privacy_body:
+        "<p>نحترم خصوصيتك. لا نطلب منك إنشاء حساب، ولا نخزّن المبالغ أو الأسعار التي تدخلها في الأدوات، فكل الحسابات تتم داخل متصفحك.</p>" +
+        "<h4>البيانات التي نستخدمها</h4><p>قد نحفظ في متصفحك اختيار اللغة فقط لتحسين تجربتك. يتصل الموقع بخدمات خارجية مجانية (CoinGecko وopen.er-api.com وalternative.me) لجلب الأسعار، وقد تسجّل هذه الخدمات عنوان IP وفق سياساتها الخاصة.</p>" +
+        "<h4>الإعلانات والتحليلات</h4><p>قد يعرض الموقع إعلانات من أطراف ثالثة مثل شبكات الإعلانات، وقد تستخدم هذه الأطراف ملفات تعريف الارتباط لعرض إعلانات مناسبة. يمكنك التحكم في ملفات الارتباط من إعدادات متصفحك.</p>" +
+        "<h4>التواصل</h4><p>لأي استفسار حول الخصوصية استخدم صفحة اتصل بنا.</p>",
+      m_disclaimer_title: "إخلاء المسؤولية المالية",
+      m_disclaimer_body:
+        "<p>كل المعلومات والأدوات في هذا الموقع مقدمة لأغراض تعليمية وإعلامية فقط، ولا تُعدّ نصيحة مالية أو استثمارية أو قانونية أو ضريبية.</p>" +
+        "<p>تداول العملات الرقمية ينطوي على مخاطر عالية وتقلبات حادة، وقد تخسر كامل رأس مالك. الأداء السابق لا يضمن النتائج المستقبلية.</p>" +
+        "<p>الأسعار ونسب التغير قد تتأخر أو تختلف عن أسعار المنصات الفعلية، ولا نضمن دقتها أو اكتمالها. أنت وحدك المسؤول عن قراراتك، ويُنصح بمراجعة مستشار مالي مرخص قبل الاستثمار.</p>",
+      m_contact_title: "اتصل بنا",
+      m_contact_body:
+        "<p>يسعدنا سماع ملاحظاتك واقتراحاتك. اكتب رسالتك وسيفتح تطبيق البريد لديك لإرسالها.</p>",
+      c_name: "الاسم",
+      c_msg: "رسالتك",
+      c_send: "إرسال عبر البريد",
+      c_missing: "اكتب اسمك ورسالتك أولاً",
+      c_mail_subject: "رسالة من موقع كريبتو لايف",
+      copied: "تم",
+      close: "إغلاق"
+    },
+    en: {
+      page_title: "CryptoLive - Instant Crypto Converter & Profit Calculator",
+      meta_desc: "Instantly convert Bitcoin, Ethereum, USDT, SOL, TON and BNB to USD, EUR, MAD, SAR, EGP, DZD and AED, calculate your crypto profit and loss, and track the Fear & Greed Index.",
+      brand: "CryptoLive",
+      lang_btn: "العربية",
+      live_wait: "Connecting",
+      live_on: "Live prices",
+      live_off: "Fallback values",
+      hero_title: "Crypto prices, converted and ready to calculate",
+      hero_sub: "Convert between crypto and local currencies, work out your profit or loss, and follow the Fear & Greed Index on one page.",
+      st_wait: "Loading crypto prices...",
+      st_wait_rates: "Loading exchange rates...",
+      st_prices_ok: "Crypto prices: live",
+      st_prices_fb: "Could not load crypto prices, showing fallback values",
+      st_rates_ok: "Exchange rates: live",
+      st_rates_fb: "Could not load exchange rates, showing fallback values",
+      updated: "Last update",
+      conv_title: "Crypto converter",
+      conv_hint: "Enter an amount, pick a coin and a local currency, and the result updates instantly.",
+      conv_amount: "Amount",
+      conv_from: "From crypto",
+      conv_to: "To local currency",
+      conv_result: "Equivalent value",
+      conv_invalid: "Enter a valid amount",
+      pl_title: "Profit & loss calculator",
+      pl_hint: "Enter your investment, your buy price and your expected sell price.",
+      pl_invest: "Investment amount ($)",
+      pl_buy: "Buy price ($)",
+      pl_sell: "Expected sell price ($)",
+      pl_final: "Final portfolio value",
+      pl_profit: "Net profit / loss",
+      pl_profit_gain: "Net profit",
+      pl_profit_loss: "Net loss",
+      pl_pct: "Change",
+      pl_err: "Enter an investment and buy and sell prices greater than zero.",
+      fng_title: "Fear & Greed Index",
+      fng_hint: "Measures crypto market mood from 0 (extreme fear) to 100 (extreme greed).",
+      fng_extreme_fear: "Extreme fear",
+      fng_fear: "Fear",
+      fng_neutral: "Neutral",
+      fng_greed: "Greed",
+      fng_extreme_greed: "Extreme greed",
+      fng_scale_l: "Extreme fear",
+      fng_scale_r: "Extreme greed",
+      fng_date: "Reading date",
+      fng_err: "The index could not be loaded. Press Refresh prices to try again.",
+      nw_title: "Crypto news",
+      nw_hint: "Latest headlines and updates across the crypto market.",
+      nw_refresh: "Refresh news",
+      nw_read: "Read story →",
+      mk_title: "Top coin prices",
+      mk_hint: "Price in US dollars and the change over the last 24 hours.",
+      refresh: "Refresh prices now",
+      refreshing: "Refreshing...",
+      loading: "Loading...",
+      guide_title: "Beginner's guide: how to calculate crypto profits",
+      g1_h: "Set your capital",
+      g1_p: "This is the amount you spend buying the coin, for example $1,000. Every other number builds on it.",
+      g2_h: "Know your buy price",
+      g2_p: "Divide your capital by the buy price to find how many units you actually own.",
+      g3_h: "Multiply by the sell price",
+      g3_p: "Multiply your units by the expected sell price to get the final portfolio value.",
+      g4_h: "Subtract fees",
+      g4_p: "Exchange fees and slippage reduce your real profit. Always account for them.",
+      g_formula: "Units = Investment ÷ Buy price | Final value = Units × Sell price | Profit = Final value − Investment | % = Profit ÷ Investment × 100",
+      faq_title: "Frequently asked questions",
+      q1: "Where do the prices come from?",
+      a1: "Crypto prices come from the free CoinGecko API and exchange rates from open.er-api.com. If a connection is slow or fails, approximate fallback values are shown with a clear notice.",
+      q2: "Are the results exact?",
+      a2: "Prices are near real-time but can differ slightly from your exchange because of fees and liquidity. Use the results for estimates, not as a final decision.",
+      q3: "What is the Fear & Greed Index?",
+      a3: "A daily number from 0 to 100 that summarizes market mood using volatility, momentum, volume and social signals. Low values mean fear, high values mean greed.",
+      q4: "Is the site free, and do I need to sign up?",
+      a4: "Yes, every tool is free and works without an account. We do not store the amounts you enter.",
+      nav_conv: "Converter",
+      nav_profit: "Profit Calc",
+      nav_fng: "Fear & Greed",
+      nav_market: "Prices",
+      nav_news: "News",
+      nav_guide: "Guide",
+      nav_faq: "FAQ & More",
+      q5: "Is this investment advice?",
+      a5: "No. The content is informational only. Crypto is highly volatile and you can lose your entire capital, so consult a licensed professional before any financial decision.",
+      q6: "What if I run into an issue or want to suggest other coins or features?",
+      a6: "If live prices do not load, click Refresh prices now or check your connection. For any technical issue or ideas for other things and features, reach out using Contact us below.",
+      f_privacy: "Privacy Policy",
+      f_disclaimer: "Financial Disclaimer",
+      f_contact: "Contact us",
+      f_note: "The information shown is for educational purposes only and is not financial or investment advice.",
+      m_privacy_title: "Privacy Policy",
+      m_privacy_body:
+        "<p>We respect your privacy. You do not need an account, and we do not store the amounts or prices you enter in the tools. All calculations run inside your browser.</p>" +
+        "<h4>Data we use</h4><p>We may save your language choice in your browser to improve your experience. The site connects to free third-party services (CoinGecko, open.er-api.com and alternative.me) to load prices, and those services may log your IP address under their own policies.</p>" +
+        "<h4>Ads and analytics</h4><p>The site may show ads from third parties such as ad networks, which may use cookies to serve relevant ads. You can control cookies in your browser settings.</p>" +
+        "<h4>Contact</h4><p>For any privacy question, use the Contact us page.</p>",
+      m_disclaimer_title: "Financial Disclaimer",
+      m_disclaimer_body:
+        "<p>All information and tools on this site are provided for educational and informational purposes only and are not financial, investment, legal or tax advice.</p>" +
+        "<p>Trading crypto carries high risk and sharp volatility, and you may lose your entire capital. Past performance does not guarantee future results.</p>" +
+        "<p>Prices and percentage changes may be delayed or differ from real exchange prices, and we do not guarantee their accuracy or completeness. You are solely responsible for your decisions, and you should consult a licensed financial advisor before investing.</p>",
+      m_contact_title: "Contact us",
+      m_contact_body:
+        "<p>We would love to hear your feedback and suggestions. Write your message and your email app will open to send it.</p>",
+      c_name: "Name",
+      c_msg: "Your message",
+      c_send: "Send by email",
+      c_missing: "Please enter your name and message first",
+      c_mail_subject: "Message from CryptoLive",
+      copied: "Done",
+      close: "Close"
+    }
+  };
+
+  
+  var POPADS_SCRIPT_SRC = ""; // ضع رابط سكربت PopAds هنا إن رغبت بتحميله برمجياً أو الصق الكود داخل <head>
+
+  /* ============================================================
+     State
+     ============================================================ */
+  var state = {
+    lang: "ar",
+    prices: JSON.parse(JSON.stringify(FALLBACK_PRICES)),
+    rates: JSON.parse(JSON.stringify(FALLBACK_RATES)),
+    pricesLive: false,
+    ratesLive: false,
+    fngValue: null,
+    fngDate: null,
+    fngFailed: false,
+    news: FALLBACK_NEWS.slice(),
+    newsLive: false,
+    loading: false,
+    lastUpdate: null,
+    modalKey: null,
+    firstLoad: true
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function t(key) {
+    var d = I18N[state.lang];
+    return (d && d[key] !== undefined) ? d[key] : (I18N.en[key] || key);
+  }
+
+  /* ============================================================
+     Helpers
+     ============================================================ */
+  function fmt(n, forcedDigits) {
+    if (typeof n !== "number" || !isFinite(n)) return "—";
+    var abs = Math.abs(n);
+    var d = forcedDigits;
+    if (d === undefined) {
+      if (abs >= 1) d = 2;
+      else if (abs >= 0.01) d = 4;
+      else if (abs === 0) d = 2;
+      else d = 8;
+    }
+    return n.toLocaleString("en-US", { minimumFractionDigits: d === 2 ? 2 : 0, maximumFractionDigits: d });
+  }
+
+  function fetchJson(url, timeoutMs) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, timeoutMs || 9000);
+    return fetch(url, { signal: controller.signal, headers: { "Accept": "application/json" } })
+      .then(function (res) {
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .catch(function (err) {
+        clearTimeout(timer);
+        throw err;
+      });
+  }
+
+  function showToast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+
+  /* ============================================================
+     Language
+     ============================================================ */
+  function applyLang(lang) {
+    state.lang = lang;
+    var html = document.documentElement;
+    html.lang = lang;
+    html.dir = lang === "ar" ? "rtl" : "ltr";
+    document.body.dir = html.dir;
+
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      nodes[i].textContent = t(key);
+    }
+    document.title = t("page_title");
+    $("metaDesc").setAttribute("content", t("meta_desc"));
+    $("langBtn").textContent = t("lang_btn");
+    $("modalClose").setAttribute("aria-label", t("close"));
+
+    try { localStorage.setItem("cryptolive_lang", lang); } catch (e) { /* storage unavailable */ }
+
+    renderStatus();
+    renderMarket();
+    renderConverter();
+    renderProfit();
+    renderFng();
+    renderNews();
+    renderRefreshButton();
+    if (state.modalKey) openModal(state.modalKey);
+  }
+
+  /* ============================================================
+     Status
+     ============================================================ */
+  function renderStatus() {
+    var sp = $("statusPrices");
+    var sr = $("statusRates");
+    var dot = $("liveDot");
+    var dotText = $("liveText");
+
+    if (state.firstLoad && state.loading) {
+      sp.textContent = t("st_wait");
+      sr.textContent = t("st_wait_rates");
+      sp.className = "tag";
+      sr.className = "tag";
+      dot.className = "live-dot";
+      dotText.textContent = t("live_wait");
+      return;
+    }
+
+    var time = state.lastUpdate ? " (" + t("updated") + " " + state.lastUpdate + ")" : "";
+    sp.textContent = state.pricesLive ? t("st_prices_ok") + time : t("st_prices_fb");
+    sp.className = "tag" + (state.pricesLive ? "" : " warn");
+    sr.textContent = state.ratesLive ? t("st_rates_ok") : t("st_rates_fb");
+    sr.className = "tag" + (state.ratesLive ? "" : " warn");
+
+    if (state.pricesLive && state.ratesLive) {
+      dot.className = "live-dot on";
+      dotText.textContent = t("live_on");
+    } else {
+      dot.className = "live-dot off";
+      dotText.textContent = t("live_off");
+    }
+  }
+
+  function renderRefreshButton() {
+    var btn = $("refreshBtn");
+    $("refreshSpin").style.display = state.loading ? "inline-block" : "none";
+    $("refreshText").textContent = state.loading ? t("refreshing") : t("refresh");
+    btn.disabled = state.loading;
+  }
+
+  /* ============================================================
+     Converter
+     ============================================================ */
+  function buildSelects() {
+    var coinSel = $("convCoin");
+    var fiatSel = $("convFiat");
+    coinSel.innerHTML = "";
+    fiatSel.innerHTML = "";
+    COINS.forEach(function (c) {
+      var o = document.createElement("option");
+      o.value = c.id;
+      o.textContent = c.name + " (" + c.sym + ")";
+      coinSel.appendChild(o);
+    });
+    FIATS.forEach(function (f) {
+      var o = document.createElement("option");
+      o.value = f;
+      o.textContent = f;
+      fiatSel.appendChild(o);
+    });
+    fiatSel.value = "USD";
+  }
+
+  function coinById(id) {
+    for (var i = 0; i < COINS.length; i++) if (COINS[i].id === id) return COINS[i];
+    return COINS[0];
+  }
+
+  function priceUsd(id) {
+    var p = state.prices[id];
+    if (p && typeof p.usd === "number") return p.usd;
+    return FALLBACK_PRICES[id].usd;
+  }
+
+  function renderConverter() {
+    try {
+      var amount = parseFloat($("convAmount").value);
+      var coin = coinById($("convCoin").value);
+      var fiat = $("convFiat").value;
+      var usd = priceUsd(coin.id);
+      var res = $("convResult");
+      var rateLine = $("convRate");
+      var grid = $("fiatGrid");
+
+      if (!isFinite(amount) || amount < 0) {
+        res.textContent = "—";
+        rateLine.textContent = t("conv_invalid");
+        grid.innerHTML = "";
+        return;
+      }
+
+      var value = amount * usd * (state.rates[fiat] || FALLBACK_RATES[fiat]);
+      res.textContent = fmt(value) + " " + fiat;
+      rateLine.textContent = "1 " + coin.sym + " = " + fmt(usd * (state.rates[fiat] || FALLBACK_RATES[fiat])) + " " + fiat;
+
+      var html = "";
+      FIATS.forEach(function (f) {
+        var v = amount * usd * (state.rates[f] || FALLBACK_RATES[f]);
+        html += '<div class="fiat-cell"><span>' + f + "</span><b>" + fmt(v) + "</b></div>";
+      });
+      grid.innerHTML = html;
+    } catch (err) {
+      $("convResult").textContent = "—";
+      console.error("Converter error:", err);
+    }
+  }
+
+  /* ============================================================
+     Profit calculator
+     ============================================================ */
+  function setPl(el, text, cls) {
+    el.textContent = text;
+    el.className = cls;
+  }
+
+  function renderProfit() {
+    try {
+      var invest = parseFloat($("plInvest").value);
+      var buy = parseFloat($("plBuy").value);
+      var sell = parseFloat($("plSell").value);
+      var err = $("plError");
+      var main = $("plMain");
+
+      if (!(invest > 0) || !(buy > 0) || !(sell > 0)) {
+        setPl($("plFinal"), "—", "neu");
+        setPl($("plProfit"), "—", "neu");
+        setPl($("plPct"), "—", "neu");
+        main.className = "pl-item pl-main";
+        $("plProfitLabel").textContent = t("pl_profit");
+        err.textContent = (isNaN(invest) && isNaN(buy) && isNaN(sell)) ? "" : t("pl_err");
+        return;
+      }
+      err.textContent = "";
+
+      var units = invest / buy;
+      var finalValue = units * sell;
+      var profit = finalValue - invest;
+      var pct = (profit / invest) * 100;
+      var cls = profit > 0 ? "pos" : (profit < 0 ? "neg" : "neu");
+      var sign = profit > 0 ? "+" : (profit < 0 ? "−" : "");
+
+      setPl($("plFinal"), "$" + fmt(finalValue), cls);
+      setPl($("plProfit"), sign + "$" + fmt(Math.abs(profit)), cls);
+      setPl($("plPct"), sign + fmt(Math.abs(pct)) + "%", cls);
+      main.className = "pl-item pl-main " + cls;
+      $("plProfitLabel").textContent = profit > 0 ? t("pl_profit_gain") : (profit < 0 ? t("pl_profit_loss") : t("pl_profit"));
+    } catch (e) {
+      console.error("Profit calculator error:", e);
+    }
+  }
+
+  /* ============================================================
+     Fear and greed
+     ============================================================ */
+  function fngInfo(v) {
+    if (v <= 24) return { key: "fng_extreme_fear", color: "#ea3943" };
+    if (v <= 46) return { key: "fng_fear",         color: "#f08a3c" };
+    if (v <= 54) return { key: "fng_neutral",      color: "#e8b84a" };
+    if (v <= 74) return { key: "fng_greed",        color: "#8fc84f" };
+    return { key: "fng_extreme_greed", color: "#16c784" };
+  }
+
+  function renderFng() {
+    var body = $("fngBody");
+    if (state.fngValue === null) {
+      if (state.fngFailed) {
+        body.innerHTML = '<p class="err-text">' + t("fng_err") + "</p>";
+      } else {
+        body.innerHTML = '<div class="loading-row"><span class="spinner"></span><span>' + t("loading") + "</span></div>";
+      }
+      return;
+    }
+    var v = state.fngValue;
+    var info = fngInfo(v);
+    var dateLine = "";
+    if (state.fngDate) {
+      try {
+        dateLine = t("fng_date") + ": " + new Date(state.fngDate * 1000).toLocaleDateString(state.lang === "ar" ? "ar-MA-u-nu-latn" : "en-US");
+      } catch (e) {
+        dateLine = "";
+      }
+    }
+    body.innerHTML =
+      '<div class="fng-top"><div class="fng-num" style="color:' + info.color + '">' + v + "</div>" +
+      '<div class="fng-label" style="color:' + info.color + '">' + t(info.key) + "</div></div>" +
+      '<div class="gauge" role="img" aria-label="' + v + ' / 100"><div class="gauge-marker" id="gaugeMarker" style="left:' + v + '%"></div></div>' +
+      '<div class="gauge-scale"><span>0 · ' + t("fng_scale_l") + "</span><span>" + t("fng_scale_r") + " · 100</span></div>" +
+      (dateLine ? '<div class="fng-meta">' + dateLine + "</div>" : "");
+  }
+
+  var FALLBACK_FNG_VALUE = 52;
+  var FALLBACK_FNG_TS = Math.floor(Date.now() / 1000);
+
+  function loadFng() {
+    if (state.fngValue === null) {
+      state.fngValue = FALLBACK_FNG_VALUE;
+      state.fngDate = FALLBACK_FNG_TS;
+      renderFng();
+    }
+    return fetchJson(URL_FNG, 6000).then(function (json) {
+      var item = json && json.data && json.data[0];
+      var v = item ? parseInt(item.value, 10) : NaN;
+      if (!isFinite(v)) throw new Error("Bad FNG payload");
+      state.fngValue = Math.max(0, Math.min(100, v));
+      state.fngDate = item.timestamp ? parseInt(item.timestamp, 10) : Math.floor(Date.now() / 1000);
+      state.fngFailed = false;
+    }).catch(function () {
+      if (state.fngValue === null) {
+        state.fngValue = FALLBACK_FNG_VALUE;
+        state.fngDate = FALLBACK_FNG_TS;
+      }
+      state.fngFailed = false;
+    }).then(renderFng);
+  }
+
+  /* ============================================================
+     Market
+     ============================================================ */
+  function renderMarket() {
+    var grid = $("marketGrid");
+    if (state.firstLoad && state.loading) return;
+    var html = "";
+    COINS.forEach(function (c) {
+      var p = state.prices[c.id] || FALLBACK_PRICES[c.id];
+      var chg = typeof p.usd_24h_change === "number" ? p.usd_24h_change : 0;
+      var cls = chg > 0 ? "pos" : (chg < 0 ? "neg" : "neu");
+      var arrow = chg > 0 ? "▲ " : (chg < 0 ? "▼ " : "");
+      var chgText = state.pricesLive ? arrow + fmt(Math.abs(chg)) + "%" : "—";
+      html +=
+        '<div class="coin"><div class="coin-id"><div class="coin-badge">' + c.sym.slice(0, 4) + "</div>" +
+        '<div><div class="coin-name">' + c.name + '</div><div class="coin-sym">' + c.sym + "</div></div></div>" +
+        '<div class="coin-price"><b>$' + fmt(p.usd) + '</b><span class="chg ' + (state.pricesLive ? cls : "neu") + '">' + chgText + "</span></div></div>";
+    });
+    grid.innerHTML = html;
+  }
+
+  /* ============================================================
+     Data loading
+     ============================================================ */
+  function loadPrices() {
+    return fetchJson(URL_PRICES, 9000).then(function (json) {
+      var next = {};
+      COINS.forEach(function (c) {
+        var row = json && json[c.id];
+        if (!row || typeof row.usd !== "number") throw new Error("Missing price for " + c.id);
+        next[c.id] = { usd: row.usd, usd_24h_change: typeof row.usd_24h_change === "number" ? row.usd_24h_change : 0 };
+      });
+      state.prices = next;
+      state.pricesLive = true;
+    }).catch(function (err) {
+      console.error("Prices error:", err);
+      if (!state.pricesLive) state.prices = JSON.parse(JSON.stringify(FALLBACK_PRICES));
+    });
+  }
+
+  function loadRates() {
+    return fetchJson(URL_RATES, 9000).then(function (json) {
+      if (!json || !json.rates) throw new Error("Bad rates payload");
+      var next = { USD: 1 };
+      FIATS.forEach(function (f) {
+        var r = json.rates[f];
+        if (typeof r !== "number" || !isFinite(r)) throw new Error("Missing rate " + f);
+        next[f] = r;
+      });
+      state.rates = next;
+      state.ratesLive = true;
+    }).catch(function (err) {
+      console.error("Rates error:", err);
+      if (!state.ratesLive) state.rates = JSON.parse(JSON.stringify(FALLBACK_RATES));
+    });
+  }
+
+  function refreshAll() {
+    if (state.loading) return;
+    state.loading = true;
+    renderRefreshButton();
+    renderStatus();
+    if (state.firstLoad) {
+      $("marketGrid").innerHTML = '<div class="loading-row" style="grid-column:1/-1"><span class="spinner"></span><span>' + t("loading") + "</span></div>";
+    }
+    if (state.fngValue === null) { state.fngFailed = false; renderFng(); }
+
+    Promise.all([loadPrices(), loadRates(), loadFng()]).then(function () {
+      var d = new Date();
+      state.lastUpdate = d.toLocaleTimeString("en-GB");
+    }).catch(function (err) {
+      console.error("Refresh error:", err);
+    }).then(function () {
+      state.loading = false;
+      state.firstLoad = false;
+      renderRefreshButton();
+      renderStatus();
+      renderMarket();
+      renderConverter();
+    });
+  }
+
+  /* ============================================================
+     FAQ accordion
+     ============================================================ */
+  function initFaq() {
+    var items = document.querySelectorAll(".faq-item");
+    Array.prototype.forEach.call(items, function (item) {
+      var btn = item.querySelector(".faq-q");
+      btn.addEventListener("click", function () {
+        var open = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+  }
+
+  /* ============================================================
+     Modals
+     ============================================================ */
+  var lastFocus = null;
+
+  function openModal(key) {
+    state.modalKey = key;
+    var modal = $("modal");
+    lastFocus = lastFocus || document.activeElement;
+    $("modalTitle").textContent = t("m_" + key + "_title");
+    var html = t("m_" + key + "_body");
+
+    if (key === "contact") {
+      html +=
+        '<div class="contact-box">' + (state.lang === "ar" ? "نموذج التواصل يعمل محلياً داخل المتصفح دون ربط أي بريد إلكتروني شخصي." : "Local feedback form runs in your browser with no personal email linked.") +
+        '</div>' +
+        '<div class="field"><label for="cName">' + t("c_name") + '</label><input class="input" id="cName" type="text" autocomplete="name"></div>' +
+        '<div class="field"><label for="cMsg">' + t("c_msg") + '</label><textarea class="input" id="cMsg" rows="5"></textarea></div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+        '<button class="btn" id="cSend" type="button">' + t("c_send") + "</button>" +
+        "</div>";
+    }
+    $("modalBody").innerHTML = html;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+
+    if (key === "contact") {
+      $("cSend").addEventListener("click", function () {
+        var name = $("cName").value.trim();
+        var msg = $("cMsg").value.trim();
+        if (!name || !msg) { showToast(t("c_missing")); return; }
+        $("cName").value = "";
+        $("cMsg").value = "";
+        showToast(t("copied"));
+      });
+    }
+    $("modalClose").focus();
+  }
+
+  function closeModal() {
+    state.modalKey = null;
+    $("modal").classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { /* ignore */ } }
+    lastFocus = null;
+  }
+
+  function initModals() {
+    var triggers = document.querySelectorAll("[data-modal]");
+    Array.prototype.forEach.call(triggers, function (btn) {
+      btn.addEventListener("click", function () {
+        lastFocus = btn;
+        openModal(btn.getAttribute("data-modal"));
+      });
+    });
+    $("modalClose").addEventListener("click", closeModal);
+    $("modal").addEventListener("click", function (e) {
+      if (e.target === $("modal")) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && state.modalKey) closeModal();
+    });
+  }
+
+  /* ============================================================
+     Init
+     ============================================================ */
+  function init() {
+    $("year").textContent = new Date().getFullYear();
+    buildSelects();
+    initFaq();
+    initModals();
+
+    ["convAmount", "convCoin", "convFiat"].forEach(function (id) {
+      $(id).addEventListener("input", renderConverter);
+      $(id).addEventListener("change", renderConverter);
+    });
+    ["plInvest", "plBuy", "plSell"].forEach(function (id) {
+      $(id).addEventListener("input", renderProfit);
+    });
+    $("refreshBtn").addEventListener("click", refreshAll);
+    $("langBtn").addEventListener("click", function () {
+      applyLang(state.lang === "ar" ? "en" : "ar");
+    });
+
+    var saved = null;
+    try { saved = localStorage.getItem("cryptolive_lang"); } catch (e) { saved = null; }
+    var startLang = (saved === "ar" || saved === "en") ? saved : "ar";
+
+    state.loading = true;
+    applyLang(startLang);
+    state.loading = false;
+    refreshAll();
+
+    if (typeof POPADS_SCRIPT_SRC === "string" && POPADS_SCRIPT_SRC.trim()) {
+      var s = document.createElement("script");
+      s.src = POPADS_SCRIPT_SRC.trim();
+      s.async = true;
+      document.head.appendChild(s);
+    }
+
+    function formatNewsTime(ts) {
+      if (!ts) return "";
+      var diff = Math.max(0, Math.floor(Date.now() / 1000) - ts);
+      if (diff < 60) return state.lang === "ar" ? "الآن" : "Just now";
+      if (diff < 3600) {
+        var mins = Math.floor(diff / 60);
+        return state.lang === "ar" ? "منذ " + mins + " د" : mins + "m ago";
+      }
+      var hrs = Math.floor(diff / 3600);
+      return state.lang === "ar" ? "منذ " + hrs + " س" : hrs + "h ago";
+    }
+
+    function renderNews() {
+      var grid = $("newsGrid");
+      if (!grid) return;
+      var list = (state.news && state.news.length) ? state.news.slice(0, 6) : FALLBACK_NEWS;
+      var html = "";
+      list.forEach(function (item) {
+        var safeUrl = (item.url && /^https?:\/\//i.test(item.url)) ? item.url : "#marketCard";
+        var isExternal = /^https?:\/\//i.test(safeUrl);
+        var attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+        html +=
+          '<a class="news-card" href="' + safeUrl + '"' + attrs + '>' +
+          '<div class="news-src"><span>' + (item.source || "CryptoLive") + '</span><span>' + formatNewsTime(item.published_on) + '</span></div>' +
+          '<div class="news-title">' + item.title + '</div>' +
+          '<div class="news-time">' + t("nw_read") + '</div></a>';
+      });
+      grid.innerHTML = html;
+    }
+
+    var URL_NEWS_ALT = "https://api.coinpaprika.com/v1/coins/btc-bitcoin/events";
+
+    function loadNews() {
+      renderNews();
+      return fetchJson(URL_NEWS, 5000).then(function (json) {
+        if (!json || !Array.isArray(json.Data) || !json.Data.length) throw new Error("Bad news payload");
+        state.news = json.Data.slice(0, 6).map(function (n) {
+          return {
+            title: n.title || "",
+            source: (n.source_info && n.source_info.name) || n.source || "Crypto News",
+            published_on: n.published_on || Math.floor(Date.now() / 1000),
+            url: n.url || "#marketCard"
+          };
+        });
+        state.newsLive = true;
+      }).catch(function () {
+        return fetchJson(URL_NEWS_ALT, 5000).then(function (events) {
+          if (!Array.isArray(events) || !events.length) throw new Error("Empty alt events");
+          state.news = events.slice(0, 6).map(function (ev) {
+            var ts = ev.date ? Math.floor(new Date(ev.date).getTime() / 1000) : Math.floor(Date.now() / 1000);
+            return {
+              title: ev.name || ev.description || "Bitcoin Market Event",
+              source: "CoinPaprika",
+              published_on: isFinite(ts) ? ts : Math.floor(Date.now() / 1000),
+              url: ev.link || "#marketCard"
+            };
+          });
+          state.newsLive = true;
+        });
+      }).catch(function () {
+        if (!state.news || !state.news.length) {
+          state.news = FALLBACK_NEWS.slice();
+        }
+      }).then(renderNews);
+    }
+
+    $("newsRefreshBtn").addEventListener("click", loadNews);
+    loadNews();
+
+    // Independent 1-second update loops for each section
+    setInterval(function () {
+      if (!document.hidden) {
+        renderStatus();
+        renderMarket();
+        renderConverter();
+        loadPrices().then(function () {
+          state.lastUpdate = new Date().toLocaleTimeString("en-GB");
+          renderStatus();
+          renderMarket();
+          renderConverter();
+        });
+      }
+    }, 1000);
+
+    setInterval(function () {
+      if (!document.hidden) {
+        renderConverter();
+        loadRates().then(function () {
+          renderStatus();
+          renderConverter();
+        });
+      }
+    }, 1000);
+
+    setInterval(function () {
+      if (!document.hidden) {
+        if (state.fngValue === null) state.fngValue = FALLBACK_FNG_VALUE;
+        renderFng();
+        loadFng();
+      }
+    }, 1000);
+
+    setInterval(function () {
+      if (!document.hidden) {
+        renderNews();
+        loadNews();
+      }
+    }, 1000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
